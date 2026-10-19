@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VS Order</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VS Order">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fbd9c2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html, body { margin: 0; height: 100%; background: #fff8f2; }
+  body { padding-top: env(safe-area-inset-top); box-sizing: border-box; }
+  iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .fallback { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    text-align: center; font: 14px/1.4 system-ui, sans-serif; background: #fde4d3; color: #5b3426; display: none; }
+  .fallback a { color: #8a4b33; font-weight: 700; }
+</style>
+</head>
+<body>
+<iframe id="app" title="VS Order"
+  src="https://script.google.com/macros/s/AKfycbz8AV9gfAydJLzxOrFyOncQ0sXFFjdJNRms0jFdsVvK-ZuMy8MMaQjPw8Jxs5D0Yzgb/exec"
+  allow="clipboard-write"></iframe>
+<div class="fallback" id="fb">Not loading? <a href="https://script.google.com/macros/s/AKfycbz8AV9gfAydJLzxOrFyOncQ0sXFFjdJNRms0jFdsVvK-ZuMy8MMaQjPw8Jxs5D0Yzgb/exec">Open the order app</a></div>
+<script>
+  // If the app hasn't loaded after 15 seconds, offer a direct link.
+  var loaded = false;
+  document.getElementById('app').addEventListener('load', function () { loaded = true; });
+  setTimeout(function () { if (!loaded) document.getElementById('fb').style.display = 'block'; }, 15000);
+</script>
+</body>
+</html>
